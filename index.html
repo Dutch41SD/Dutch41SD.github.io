@@ -1,223 +1,556 @@
 <!DOCTYPE html>
-<html>
-  <head>
-    <title>PHaMOS Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-  </head>
-  <body>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PHaMOS Portfolio</title>
 
-    <!-- Navigation bar -->
-    <nav>
-      
-      <!-- The Logo on the left -->
-      <img src="SVG/PHaMOS-logo-w.svg"  width="100">
+  <!-- Main site stylesheet -->
+  <link rel="stylesheet" href="style.css">
 
-      <!-- Links on the right -->
-      <div>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#logos">Logos</a>
-        <a href="#it">IT Projects</a>
-        <a href="#contact">Contact</a>
+  <!--
+    Styles specific to the Nook & Spine project card.
+    Kept here in the head for now so everything stays self-contained;
+    these can be moved into style.css later if I want all styles in one file.
+  -->
+  <style>
+    .ns-project-card {
+      background: #141416;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 2rem;
+      color: #f5f5f7;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      max-width: 900px;
+      margin: 2rem auto;
+    }
+
+    .ns-project-eyebrow {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #2997ff;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+    }
+
+    .ns-project-card h3 {
+      font-size: 1.75rem;
+      margin: 0 0 0.75rem;
+      letter-spacing: -0.02em;
+    }
+
+    .ns-project-lead {
+      color: #a1a1a6;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .ns-tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .ns-tech-pill {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-size: 0.8rem;
+      color: #e5e5ea;
+    }
+
+    .ns-build-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .ns-build-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 1.1rem;
+    }
+
+    .ns-build-item h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.95rem;
+      color: #ffffff;
+    }
+
+    .ns-build-item p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: #a1a1a6;
+    }
+
+    .ns-demo-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: #0071e3;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.85rem 1.6rem;
+      border-radius: 999px;
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .ns-demo-btn:hover {
+      background: #0077ed;
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+
+  <!--
+    Top navigation bar:
+    Logo sits on the left; anchor links on the right jump to each section ID below.
+  -->
+  <nav>
+    <img src="SVG/PHaMOS-logo-w.svg" alt="PHaMOS Logo" width="100">
+
+    <div>
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#logos">Logos</a>
+      <a href="#it">IT Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </nav>
+
+  <!-- Hero banner with my personal monogram and main title -->
+  <header id="home" class="hero">
+    <div class="hero-container">
+      <div class="hero-logo">
+        <img src="SVG/PA-logo-w.svg" alt="PHaMOS PA Monogram Logo">
       </div>
 
-    </nav>
+      <div class="hero-typography">
+        <h1>GRAPHIC DESIGNER<br><span class="orange-text">&amp;</span> Web Developer</h1>
+      </div>
+    </div>
+  </header>
 
-    <header id="home" class="hero">
-      
-      <div class="hero-container">
-        
-        <div class="hero-logo">
-          <img src="SVG/PA-logo-w.svg" alt="Pa Logo">
-        </div>
-
-        <div class="hero-typography">
-          <h1>GRAPHIC DESIGNER<br><span class="orange-text">&</span> Web Developer</h1>
-        </div>
-
+  <!-- About section: profile photo alongside a short bio -->
+  <section id="about" class="about-section">
+    <div class="about-container">
+      <div class="about-image">
+        <img src="SVG/phillip-profile.jpg" alt="Phillip Amos - Designer and Web Developer">
       </div>
 
-    </header>
+      <div class="about-text">
+        <h2>About Me</h2>
+        <p>
+          My name is Phillip C. Amos and I am a graphic designer from Texas with a concentration in logo design and web development. I approach every project with a creative eye for detail, blending visual aesthetics with technical logic to build systems that just make sense.
+        </p>
+        <p>
+          When I step away from the keyboard, my creative process continues offline. My hobbies include world-building for high-fantasy novels, traditional bookbinding, and painting in watercolor.
+        </p>
+      </div>
+    </div>
+  </section>
 
-    <section id="about" class="about-section">
-      
-      <div class="about-container">
-        
-        <div class="about-image">
-          <img src="SVG/phillip-profile.jpg" alt="Phillip - Designer and Web Developer">    
+  <!--
+    Logo showcase grid:
+    Each card holds an SVG mark and a .logo-overlay div that stays hidden until hover.
+  -->
+  <section id="logos" class="logos-section">
+    <h2>Logos</h2>
+
+    <div class="logo-grid">
+      <div class="logo-item">
+        <img src="SVG/novacare-logo.svg" alt="NovaCare Brand Logo">
+        <div class="logo-overlay">
+          <h3>NovaCare</h3>
+          <p>Logo Redesign</p>
         </div>
-
-        <div class="about-text">
-          <h2>About Me</h2>
-          <p>My Name is Phillip C. Amos and I am a graphic designer from Texas with a concentration in logo design and web development. I approach every project with a creative eye for detail, blending visual aesthetics with technical logic to build systems that just make sense.</p>
-          <p>When I step away from the keyboard, my creative process continues offline. My hobbies include world-building for high-fantasy novels, traditional book binding, and painting in watercolor.</p>
-        </div>
-
       </div>
 
-    </section>
-
-    <!--Logo Section-->
-
-    <section id="logos" class="logos-section">
-      
-      <h2>Logos</h2>
-      
-      <div class="logo-grid">
-        
-        <!-- Logo 1: NovaCare -->
-        <div class="logo-item">
-          <img src="SVG/novacare-logo.svg" alt="NovaCare Brand Logo">
-          <!-- The hidden overlay -->
-          <div class="logo-overlay">
-            <h3>NovaCare</h3>
-            <p>Logo Redesign</p>
-          </div>
+      <div class="logo-item">
+        <img src="SVG/gf-logo.svg" alt="GF Personal Monogram Logo">
+        <div class="logo-overlay">
+          <h3>GF Monogram</h3>
+          <p>Personal Monogram for a DJ</p>
         </div>
-
-        <!-- Logo 2: GF Initials -->
-        <div class="logo-item">
-          <img src="SVG/gf-logo.svg" alt="GF Personal Logo">
-          <div class="logo-overlay">
-            <h3>GF Monogram</h3>
-            <p>Personal Monogram for a DJ</p>
-          </div>
-        </div>
-
-        <!-- Logo 3: Chef Logo -->
-        <div class="logo-item">
-          <img src="SVG/chef-logo.svg" alt="Culinary concept logo featuring abstract pan tossing design">
-          <div class="logo-overlay">
-            <h3>Culinary Concept</h3>
-            <p>Abstract Pan Tossed Logo</p>
-          </div>
-        </div>
-
-        <!-- Logo 4: PHaMOS -->
-        <div class="logo-item">
-          <img src="SVG/phamos-monogram.svg" alt="PHaMOS personal monogram logo with Pa design">
-          <div class="logo-overlay">
-            <h3>PHaMOS</h3>
-            <p>My Personal logo 'Pa'</p>
-          </div>
-        </div>
-
       </div>
 
-    </section>
+      <div class="logo-item">
+        <img src="SVG/chef-logo.svg" alt="Culinary concept logo featuring an abstract pan tossing design">
+        <div class="logo-overlay">
+          <h3>Culinary Concept</h3>
+          <p>Abstract Pan Tossed Logo</p>
+        </div>
+      </div>
 
-    <section id="it" class="it-section">
-      
-      <h2>IT Projects</h2>
-      
-      <!-- THIS IS THE NEW WRAPPER THAT SPACES THE WINDOWS -->
-      <div class="it-grid">
-      
-        <!-- TacoCat Window -->
-        <div class="app-window">
-          <div class="window-bar">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          </div>
-          <div class="window-content">
+      <div class="logo-item">
+        <img src="SVG/phamos-monogram.svg" alt="PHaMOS personal monogram logo with Pa design">
+        <div class="logo-overlay">
+          <h3>PHaMOS</h3>
+          <p>My Personal Logo 'Pa'</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
-            <div class="app-split">
-              <div class="app-interactive">
-                <!-- Case-sensitivity fix applied to the SVG folder below -->
-                <img src="SVG/tacocat-logo.svg" alt="TacoCat Logo" class="app-logo-left">
-                <h3>TacoCat</h3>
-                <div class="app-ui">
-                  <input type="text" id="tc-input" placeholder="Type a phrase...">
-                  <button id="tc-btn" class="btn-small">Check</button>
-                </div>
-                <p id="tc-result" class="result-text">&nbsp;</p>
+  <!--
+    IT & Web Development projects:
+    TacoCat and Loan Shark run inline via script.js.
+    Ticket Manager opens in a popup modal window (or its own tab),
+    and Nook & Spine links directly to its standalone browser demo.
+  -->
+  <section id="it" class="it-section">
+    <h2>IT Projects</h2>
+
+    <div class="it-grid">
+
+      <!-- TacoCat: live palindrome checker wired up in script.js using #tc-input, #tc-btn, and #tc-result -->
+      <div class="app-window">
+        <div class="window-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        </div>
+
+        <div class="window-content">
+          <div class="app-split">
+            <div class="app-interactive">
+              <img src="SVG/tacocat-logo.svg" alt="TacoCat Logo" class="app-logo-left">
+              <h3>TacoCat</h3>
+              <div class="app-ui">
+                <input type="text" id="tc-input" placeholder="Type a phrase...">
+                <button id="tc-btn" class="btn-small">Check</button>
               </div>
+              <p id="tc-result" class="result-text">&nbsp;</p>
+            </div>
 
-              <div class="app-explanation">
-                <p><strong>The Goal:</strong> A palindrome checker built on strict data sanitization.</p>
-                <p><strong>How it works:</strong> This script takes a word or phrase typed by the user, strips away all formatting (like spaces, capital letters, and punctuation), reads it backward, and checks if it matches the original forward version. It then updates the screen to tell the user the result.</p>
-                <p><strong>Test it out:</strong> A man, a plan, a canal: Panama</p>
+            <div class="app-explanation">
+              <p><strong>The Goal:</strong> A palindrome checker built on strict data sanitization.</p>
+              <p><strong>How it works:</strong> This script takes a word or phrase typed by the user, strips away all formatting (like spaces, capital letters, and punctuation), reads it backward, and checks if it matches the original forward version. It then updates the screen to tell the user the result.</p>
+              <p><strong>Test it out:</strong> A man, a plan, a canal: Panama</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loan Shark: monthly payment calculator wired up in script.js using #ls-amount, #ls-rate, #ls-months, and #ls-btn -->
+      <div class="app-window">
+        <div class="window-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+        </div>
+
+        <div class="window-content">
+          <div class="app-split">
+            <div class="app-interactive">
+              <img src="SVG/loanshark-logo.svg" alt="Loan Shark Logo" class="app-logo-left">
+              <h3>Loan Shark</h3>
+              <div class="app-ui vertical-ui">
+                <input type="number" id="ls-amount" placeholder="Loan Amount ($)">
+                <input type="number" id="ls-rate" placeholder="Interest Rate (%)">
+                <input type="number" id="ls-months" placeholder="Term (Months)">
+                <button id="ls-btn" class="btn-small">Calculate</button>
+              </div>
+              <p id="ls-result" class="result-text">&nbsp;</p>
+            </div>
+
+            <div class="app-explanation">
+              <p><strong>The Goal:</strong> A financial calculator handling complex state management.</p>
+              <p><strong>How it works:</strong> This script takes user inputs for a loan (the total amount, the interest rate, and the length of the loan in months), converts those text inputs into usable numbers, and runs them through a standard amortization formula to output a monthly payment.</p>
+              <p><strong>Test it out:</strong> Standard Loan: $2500 | 6.5 | 30</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket Manager summary card: buttons trigger the modal overlay defined at the bottom of the page -->
+      <article class="tm-card">
+        <div class="tm-card-top">
+          <div class="tm-card-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <path d="m9 15 2 2 4-4"/>
+            </svg>
+          </div>
+          <span class="tm-card-badge">Full-Stack &bull; .NET 8</span>
+        </div>
+
+        <h3 class="tm-card-title">Ticket Manager</h3>
+        <p class="tm-card-desc">
+          A multi-role bug tracking and issue management web app with role-based permissions, dashboard charts, ticket history logs, and a clean dark interface.
+        </p>
+
+        <div class="tm-tags">
+          <span class="tm-tag">C#</span>
+          <span class="tm-tag">Blazor</span>
+          <span class="tm-tag">MudBlazor</span>
+          <span class="tm-tag">EF Core</span>
+          <span class="tm-tag">SQLite</span>
+          <span class="tm-tag">Identity</span>
+        </div>
+
+        <div class="tm-card-actions">
+          <button type="button" class="tm-btn tm-btn-primary" onclick="openTmWindow('breakdown')">
+            Project Breakdown
+          </button>
+          <button type="button" class="tm-btn tm-btn-secondary" onclick="openTmWindow('demo')">
+            Open Demo
+          </button>
+        </div>
+      </article>
+
+      <!-- Nook & Spine showcase card: links directly to the standalone demo inside /nook-and-spine/ -->
+      <article class="ns-project-card" id="nook-and-spine-project">
+        <div class="ns-project-eyebrow">Front-End &amp; Product Design Project</div>
+        <h3>Nook &amp; Spine &mdash; Personal Library &amp; Bookcase Web App</h3>
+        <p class="ns-project-lead">
+          Nook &amp; Spine is a personal library app built to give physical book collectors a visual way to catalog their shelves, scan ISBNs, save 5-star reviews, and track resale values for out-of-print editions.
+        </p>
+
+        <div class="ns-tech-pills">
+          <span class="ns-tech-pill">HTML5</span>
+          <span class="ns-tech-pill">CSS3</span>
+          <span class="ns-tech-pill">JavaScript (ES6+)</span>
+          <span class="ns-tech-pill">Inline SVG</span>
+          <span class="ns-tech-pill">IndexedDB</span>
+          <span class="ns-tech-pill">Camera &amp; Barcode API</span>
+        </div>
+
+        <div class="ns-build-grid">
+          <div class="ns-build-item">
+            <h4>Vector Book Spines</h4>
+            <p>
+              Every book spine, wood grain, stone surface, and shelf finish is rendered with inline SVG and CSS instead of heavy image files, keeping load times fast and text sharp on any screen size.
+            </p>
+          </div>
+          <div class="ns-build-item">
+            <h4>Browser-Based Storage</h4>
+            <p>
+              Uses IndexedDB right in the browser to save custom genre shelves, book details, reading progress, and reviews across page reloads—no external backend needed to try the live demo.
+            </p>
+          </div>
+          <div class="ns-build-item">
+            <h4>Interactive Shelf Controls</h4>
+            <p>
+              Includes smooth shelf scrolling, a slide-out book inspection drawer, a camera ISBN scanner with a one-click demo mode, and tiered bookcase customization options.
+            </p>
+          </div>
+        </div>
+
+        <a
+          href="nook-and-spine/index.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="ns-demo-btn"
+        >
+          Launch Live Demo &rarr;
+        </a>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- Contact form powered by Formspree (sends submissions directly to my email) -->
+  <section id="contact" class="contact-section">
+    <div class="contact-container">
+      <h2>Let's Work Together</h2>
+      <p>
+        Whether you need a brand identity, a web or software solution, or just want to chat about high-fantasy and writing, drop me a message below!
+      </p>
+
+      <form action="https://formspree.io/f/xgogolqo" method="POST" class="contact-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="john@example.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="How can I help you?" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-large">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Site footer with copyright and social links -->
+  <footer class="site-footer">
+    <p>&copy; 2026 Phillip Amos. All rights reserved.</p>
+
+    <div class="social-links">
+      <a href="https://github.com/dutch41sd" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+  <!--
+    Ticket Manager popup window (modal):
+    Stays hidden until openTmWindow() adds the .is-open class.
+    Clicking the dark backdrop outside the window closes it automatically.
+  -->
+  <div
+    id="tmWindowOverlay"
+    class="tm-window-overlay"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="tmWindowHeading"
+    onclick="if (event.target === this) closeTmWindow()"
+  >
+    <div class="tm-window">
+
+      <!-- macOS-style title bar with close button and pop-out link -->
+      <div class="tm-window-bar">
+        <div class="tm-window-lights">
+          <button type="button" class="tm-light tm-light-close" aria-label="Close window" onclick="closeTmWindow()"></button>
+          <span class="tm-light tm-light-min" aria-hidden="true"></span>
+          <span class="tm-light tm-light-max" aria-hidden="true"></span>
+        </div>
+
+        <span id="tmWindowHeading" class="tm-window-title">Ticket Manager &mdash; Project Breakdown</span>
+
+        <div class="tm-window-controls">
+          <a href="ticketmanager/index.html" target="_blank" rel="noopener noreferrer" class="tm-popout-link">
+            Pop Out &#8599;
+          </a>
+          <button type="button" class="tm-close-x" aria-label="Close window" onclick="closeTmWindow()">&times;</button>
+        </div>
+      </div>
+
+      <!-- Tab switcher between the written breakdown and the live embedded demo -->
+      <div class="tm-window-tabs" role="tablist">
+        <button type="button" class="tm-tab is-active" data-tm-tab="breakdown" onclick="switchTmTab('breakdown')">
+          Architecture &amp; Breakdown
+        </button>
+        <button type="button" class="tm-tab" data-tm-tab="demo" onclick="switchTmTab('demo')">
+          Interactive Demo Window
+        </button>
+      </div>
+
+      <div class="tm-window-body">
+
+        <!-- Tab 1: Written overview of how Ticket Manager was built -->
+        <div id="tmPaneBreakdown" class="tm-pane is-active">
+          <div class="tm-breakdown">
+            <div class="tm-hero-row">
+              <div>
+                <h2>Ticket Manager</h2>
+                <p>
+                  A full-stack bug tracker built to bring together .NET back-end logic, role-based security, and a clean, easy-to-read interface.
+                </p>
               </div>
             </div>
 
-          </div>
-        </div>
-
-        <!-- Loan Shark Window -->
-        <div class="app-window">
-          <div class="window-bar">
-            <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          </div>
-          <div class="window-content">
-
-            <div class="app-split">
-              <div class="app-interactive">
-                <img src="SVG/loanshark-logo.svg" alt="Loan Shark Logo" class="app-logo-left">
-                <h3>Loan Shark</h3>
-                <div class="app-ui vertical-ui">
-                  <input type="number" id="ls-amount" placeholder="Loan Amount ($)">
-                  <input type="number" id="ls-rate" placeholder="Interest Rate (%)">
-                  <input type="number" id="ls-months" placeholder="Term (Months)">
-                  <button id="ls-btn" class="btn-small">Calculate</button>
-                </div>
-                <p id="ls-result" class="result-text">&nbsp;</p>
+            <div class="tm-arch-grid">
+              <div class="tm-arch-box">
+                <h3>Frontend &amp; UI</h3>
+                <p>Built with Blazor and MudBlazor using clean Material icons, balanced spacing, and a high-contrast dark theme inspired by desktop productivity apps.</p>
               </div>
-
-              <div class="app-explanation">
-                <p><strong>The Goal:</strong> A financial calculator handling complex state management.</p>
-                <p><strong>How it works:</strong> This script takes user inputs for a loan (the total amount, the interest rate, and the length of the loan in months), converts those text inputs into usable numbers, and runs them through a complex financial formula to output a precise monthly payment.</p>
-                <p><strong>Test it out:</strong> Standard Loan: $2500 | 6.5 | 30</p>
+              <div class="tm-arch-box">
+                <h3>Authentication &amp; Roles</h3>
+                <p>Uses ASP.NET Core Identity with automatic Admin seeding, <code>AuthorizeView</code> component checks, and four permission levels (Admin, PM, Developer, and Submitter).</p>
+              </div>
+              <div class="tm-arch-box">
+                <h3>Database Layer</h3>
+                <p>Entity Framework Core with SQLite handling relational tables for projects, team assignments, tickets, comments, file attachments, and status history logs.</p>
+              </div>
+              <div class="tm-arch-box">
+                <h3>Browser Demo</h3>
+                <p>Includes a standalone browser simulation hosted on GitHub Pages so visitors can click through each user role without needing to spin up a .NET server.</p>
               </div>
             </div>
 
+            <div class="tm-highlights">
+              <h3>Key Highlights</h3>
+              <ul>
+                <li><strong>Full Ticket Lifecycle:</strong> Create, filter, assign, comment, attach files, and log every status or priority change in an automatic history trail.</li>
+                <li><strong>Clean Layout Components:</strong> Rebuilt the main Blazor layout files (<code>Home.razor</code> and <code>NavMenu.razor</code>) to remove visual clutter and keep navigation consistent.</li>
+                <li><strong>Project Team Management:</strong> Admin and Project Manager screens for assigning developers to specific projects and keeping tickets organized by team.</li>
+                <li><strong>One-Click Role Switching:</strong> Lets reviewers test how permissions change between Admin, PM, Developer, and Submitter right inside this window or in a new tab.</li>
+              </ul>
+            </div>
           </div>
         </div>
 
-      <!-- THIS CLOSES THE NEW WRAPPER -->
+        <!-- Tab 2: Embedded iframe that lazy-loads ticketmanager/index.html only when clicked -->
+        <div id="tmPaneDemo" class="tm-pane">
+          <iframe id="tmDemoFrame" class="tm-demo-frame" title="Ticket Manager Interactive Demo"></iframe>
+        </div>
+
       </div>
+    </div>
+  </div>
 
-    </section>
+  <!-- Main portfolio script (handles TacoCat and Loan Shark logic) -->
+  <script src="script.js"></script>
 
-    <!-- Zone 5: Contact Section -->
-    <section id="contact" class="contact-section">
-      
-      <div class="contact-container">
-        <h2>Let's Work Together</h2>
-        <p>Whether you need a brand identity, an IT logic solution, or just want to chat about high-fantasy and writing, drop me a message below!</p>
-        
-        <form action="https://formspree.io/f/xgogolqo" method="POST" class="contact-form">
-          
-          <div class="form-group">
-            <label for="name">Name</label>
-            <input type="text" id="name" name="name" placeholder="John Doe" required>
-          </div>
-          
-          <div class="form-group">
-            <label for="email">Email</label>
-            <input type="email" id="email" name="email" placeholder="john@example.com" required>
-          </div>
-          
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="5" placeholder="How can I help you?" required></textarea>
-          </div>
-          
-          <button type="submit" class="btn-large">Send Message</button>
-          
-        </form>
-      </div>
+  <!--
+    Ticket Manager modal controller:
+    Handles opening/closing the popup window, locking background scroll while it's open,
+    switching between the Breakdown and Demo tabs, and closing on the Escape key.
+  -->
+  <script>
+    function openTmWindow(initialTab) {
+      const overlay = document.getElementById('tmWindowOverlay');
+      overlay.classList.add('is-open');
+      // Prevent the main page from scrolling behind the modal
+      document.body.style.overflow = 'hidden';
+      switchTmTab(initialTab || 'breakdown');
+    }
 
-    </section>
+    function closeTmWindow() {
+      const overlay = document.getElementById('tmWindowOverlay');
+      overlay.classList.remove('is-open');
+      // Restore normal page scrolling
+      document.body.style.overflow = '';
+    }
 
-    <footer class="site-footer">
-      <p>&copy; 2026 Phillip Amos. All rights reserved.</p>
-      
-      <div class="social-links">
-        <a href="https://github.com/dutch41sd" target="_blank">GitHub</a>
-        <a href="#" target="_blank">LinkedIn</a>
-      </div>
-    </footer>
+    function switchTmTab(tabName) {
+      // Highlight whichever tab button was clicked
+      document.querySelectorAll('.tm-tab').forEach(btn => {
+        btn.classList.toggle('is-active', btn.dataset.tmTab === tabName);
+      });
 
-    <script src="script.js"></script>
-    
-  </body>
+      // Show the matching content pane and hide the other
+      document.getElementById('tmPaneBreakdown').classList.toggle('is-active', tabName === 'breakdown');
+      document.getElementById('tmPaneDemo').classList.toggle('is-active', tabName === 'demo');
+
+      // Update the title bar text to match the active tab
+      const title = document.getElementById('tmWindowHeading');
+      title.textContent = tabName === 'demo'
+        ? 'Ticket Manager — Interactive Demo'
+        : 'Ticket Manager — Project Breakdown';
+
+      // Lazy-load the iframe the first time the Demo tab is opened so the main page stays fast
+      if (tabName === 'demo') {
+        const frame = document.getElementById('tmDemoFrame');
+        if (!frame.getAttribute('src')) {
+          frame.setAttribute('src', 'ticketmanager/index.html');
+        }
+      }
+    }
+
+    // Allow closing the modal with the Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        const overlay = document.getElementById('tmWindowOverlay');
+        if (overlay && overlay.classList.contains('is-open')) {
+          closeTmWindow();
+        }
+      }
+    });
+  </script>
+
+</body>
 </html>
