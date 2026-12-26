@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>PHaMOS Portfolio</title>
 
-  <!-- Main site stylesheet -->
+  <!-- Main portfolio stylesheet (handles layout, nav, hero, logos, TacoCat, Loan Shark, and Ticket Manager) -->
   <link rel="stylesheet" href="style.css">
 
   <!--
-    Styles specific to the Nook & Spine project card.
-    Kept here in the head for now so everything stays self-contained;
-    these can be moved into style.css later if I want all styles in one file.
+    Styles scoped specifically to the Nook & Spine card and the small link buttons
+    added to Ticket Manager. Kept here in the head so this page works as a single
+    copy-and-paste update without requiring edits to style.css.
   -->
   <style>
     .ns-project-card {
@@ -66,7 +66,7 @@
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 1rem;
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
     }
 
     .ns-build-item {
@@ -89,6 +89,28 @@
       color: #a1a1a6;
     }
 
+    .ns-roadmap-note {
+      background: rgba(41, 151, 255, 0.08);
+      border: 1px solid rgba(41, 151, 255, 0.25);
+      border-radius: 12px;
+      padding: 0.85rem 1.1rem;
+      font-size: 0.85rem;
+      line-height: 1.5;
+      color: #d1d1d6;
+      margin-bottom: 1.75rem;
+    }
+
+    .ns-roadmap-note strong {
+      color: #ffffff;
+    }
+
+    .ns-card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
     .ns-demo-btn {
       display: inline-flex;
       align-items: center;
@@ -107,13 +129,41 @@
       background: #0077ed;
       transform: translateY(-1px);
     }
+
+    .ns-secondary-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f5f5f7;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 0.82rem 1.35rem;
+      border-radius: 999px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ns-secondary-btn:hover {
+      border-color: #2997ff;
+      background: rgba(41, 151, 255, 0.12);
+    }
+
+    /* Keeps anchor buttons inside the Ticket Manager card aligned cleanly without underlines */
+    a.tm-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+    }
   </style>
 </head>
 <body>
 
   <!--
     Top navigation bar:
-    Logo sits on the left; anchor links on the right jump to each section ID below.
+    Logo sits on the left; anchor links on the right jump straight to each section ID below.
   -->
   <nav>
     <img src="SVG/PHaMOS-logo-w.svg" alt="PHaMOS Logo" width="100">
@@ -127,7 +177,7 @@
     </div>
   </nav>
 
-  <!-- Hero banner with my personal monogram and main title -->
+  <!-- Hero banner with personal PA monogram and main heading -->
   <header id="home" class="hero">
     <div class="hero-container">
       <div class="hero-logo">
@@ -161,7 +211,7 @@
 
   <!--
     Logo showcase grid:
-    Each card holds an SVG mark and a .logo-overlay div that stays hidden until hover.
+    Each card holds an SVG mark paired with a .logo-overlay div that stays hidden until hover.
   -->
   <section id="logos" class="logos-section">
     <h2>Logos</h2>
@@ -203,9 +253,9 @@
 
   <!--
     IT & Web Development projects:
-    TacoCat and Loan Shark run inline via script.js.
-    Ticket Manager opens in a popup modal window (or its own tab),
-    and Nook & Spine links directly to its standalone browser demo.
+    - TacoCat and Loan Shark run inline through script.js.
+    - Ticket Manager opens its breakdown or live demo inside a modal window (or in a new tab).
+    - Nook & Spine links straight to its standalone browser demo in /nook-and-spine/.
   -->
   <section id="it" class="it-section">
     <h2>IT Projects</h2>
@@ -260,7 +310,7 @@
             </div>
 
             <div class="app-explanation">
-              <p><strong>The Goal:</strong> A financial calculator handling complex state management.</p>
+              <p><strong>The Goal:</strong> A financial calculator handling multi-field state and input validation.</p>
               <p><strong>How it works:</strong> This script takes user inputs for a loan (the total amount, the interest rate, and the length of the loan in months), converts those text inputs into usable numbers, and runs them through a standard amortization formula to output a monthly payment.</p>
               <p><strong>Test it out:</strong> Standard Loan: $2500 | 6.5 | 30</p>
             </div>
@@ -268,7 +318,11 @@
         </div>
       </div>
 
-      <!-- Ticket Manager summary card: buttons trigger the modal overlay defined at the bottom of the page -->
+      <!--
+        Ticket Manager card:
+        Uses the .tm-card classes styled in style.css.
+        Buttons open the breakdown/demo modal below, and links give direct access to the demo and GitHub.
+      -->
       <article class="tm-card">
         <div class="tm-card-top">
           <div class="tm-card-icon" aria-hidden="true">
@@ -278,16 +332,17 @@
               <path d="m9 15 2 2 4-4"/>
             </svg>
           </div>
-          <span class="tm-card-badge">Full-Stack &bull; .NET 8</span>
+          <span class="tm-card-badge">Full-Stack &bull; C# / .NET</span>
         </div>
 
         <h3 class="tm-card-title">Ticket Manager</h3>
         <p class="tm-card-desc">
-          A multi-role bug tracking and issue management web app with role-based permissions, dashboard charts, ticket history logs, and a clean dark interface.
+          A multi-role bug tracking and issue management web app built with C#, .NET, Blazor, MudBlazor, Entity Framework Core, and SQLite. Features role-based permissions, dashboard metrics, ticket history logs, and a clean Apple-inspired dark UI.
         </p>
 
         <div class="tm-tags">
           <span class="tm-tag">C#</span>
+          <span class="tm-tag">.NET</span>
           <span class="tm-tag">Blazor</span>
           <span class="tm-tag">MudBlazor</span>
           <span class="tm-tag">EF Core</span>
@@ -302,61 +357,87 @@
           <button type="button" class="tm-btn tm-btn-secondary" onclick="openTmWindow('demo')">
             Open Demo
           </button>
+          <a href="ticketmanager/index.html" target="_blank" rel="noopener noreferrer" class="tm-btn tm-btn-secondary">
+            Live Tab &#8599;
+          </a>
+          <a href="https://github.com/Dutch41SD" target="_blank" rel="noopener noreferrer" class="tm-btn tm-btn-secondary">
+            GitHub
+          </a>
         </div>
       </article>
 
-      <!-- Nook & Spine showcase card: links directly to the standalone demo inside /nook-and-spine/ -->
+      <!--
+        Nook & Spine card:
+        Honestly describes the browser-hosted demo stack (HTML5, Tailwind CSS, Vanilla ES6+ JS,
+        procedural SVG, Camera/BarcodeDetector API, OpenLibrary API, and DOMParser XML/CSV)
+        while noting that the companion full-stack C# / .NET version is being built in parallel.
+      -->
       <article class="ns-project-card" id="nook-and-spine-project">
-        <div class="ns-project-eyebrow">Front-End &amp; Product Design Project</div>
-        <h3>Nook &amp; Spine &mdash; Personal Library &amp; Bookcase Web App</h3>
+        <div class="ns-project-eyebrow">Featured Web App &bull; Browser Demo &amp; Architecture Prototype</div>
+        <h3>Nook &amp; Spine &mdash; Personal Book Library &amp; Valuation App</h3>
         <p class="ns-project-lead">
-          Nook &amp; Spine is a personal library app built to give physical book collectors a visual way to catalog their shelves, scan ISBNs, save 5-star reviews, and track resale values for out-of-print editions.
+          Nook &amp; Spine is a mobile-first digital library built for physical book owners. Readers can organize tactile 5-shelf bookcases with 100% copyright-safe geometric SVG covers, snap an ISBN barcode or cover photo to add books or check Goodreads popularity, track lent-out books with high-contrast reminder slips, decode printing number lines, and calculate 2026 resale payouts across major marketplaces.
         </p>
 
         <div class="ns-tech-pills">
           <span class="ns-tech-pill">HTML5</span>
-          <span class="ns-tech-pill">CSS3</span>
+          <span class="ns-tech-pill">Tailwind CSS</span>
           <span class="ns-tech-pill">JavaScript (ES6+)</span>
-          <span class="ns-tech-pill">Inline SVG</span>
-          <span class="ns-tech-pill">IndexedDB</span>
-          <span class="ns-tech-pill">Camera &amp; Barcode API</span>
+          <span class="ns-tech-pill">Procedural SVG</span>
+          <span class="ns-tech-pill">Camera &amp; BarcodeDetector API</span>
+          <span class="ns-tech-pill">OpenLibrary API</span>
+          <span class="ns-tech-pill">DOMParser XML / CSV</span>
         </div>
 
         <div class="ns-build-grid">
           <div class="ns-build-item">
-            <h4>Vector Book Spines</h4>
+            <h4>Decoupled Service Layer</h4>
             <p>
-              Every book spine, wood grain, stone surface, and shelf finish is rendered with inline SVG and CSS instead of heavy image files, keeping load times fast and text sharp on any screen size.
+              All business rules—including subscription bookcase caps (Reader: 3, Collector: 7, Archivist: Unlimited), lending reminders, and 2026 marketplace fee math—live inside a dedicated <code>libraryService</code> object backed by <code>localStorage</code> so UI rendering stays separate from data logic.
             </p>
           </div>
           <div class="ns-build-item">
-            <h4>Browser-Based Storage</h4>
+            <h4>Camera Scanner &amp; Goodreads Flow</h4>
             <p>
-              Uses IndexedDB right in the browser to save custom genre shelves, book details, reading progress, and reviews across page reloads—no external backend needed to try the live demo.
+              Uses <code>getUserMedia</code> and progressive <code>BarcodeDetector</code> support (with phone photo capture and sample scans for desktop testing) plus OpenLibrary lookups to open a 3-action pop-up: Add to Library, Buy Later, or check Goodreads popularity.
             </p>
           </div>
           <div class="ns-build-item">
-            <h4>Interactive Shelf Controls</h4>
+            <h4>Procedural SVG &amp; Validated Exports</h4>
             <p>
-              Includes smooth shelf scrolling, a slide-out book inspection drawer, a camera ISBN scanner with a one-click demo mode, and tiered bookcase customization options.
+              Generates original geometric SVG covers and tactile wood, marble, and stone shelf finishes directly in code—zero external cover art—and validates every downloadable XML catalog through the browser's <code>DOMParser</code> before saving.
             </p>
           </div>
         </div>
 
-        <a
-          href="nook-and-spine/index.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="ns-demo-btn"
-        >
-          Launch Live Demo &rarr;
-        </a>
+        <div class="ns-roadmap-note">
+          <strong>Full-Stack Build in Progress:</strong> This standalone browser demo is hosted on GitHub Pages so visitors can test every feature immediately without setup, while the companion full-stack <strong>C# / .NET + EF Core + SQLite</strong> version is being built in parallel.
+        </div>
+
+        <div class="ns-card-actions">
+          <a
+            href="nook-and-spine/index.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ns-demo-btn"
+          >
+            Launch Live Demo &rarr;
+          </a>
+          <a
+            href="https://github.com/Dutch41SD/Dutch41SD.github.io"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ns-secondary-btn"
+          >
+            View Source on GitHub &#8599;
+          </a>
+        </div>
       </article>
 
     </div>
   </section>
 
-  <!-- Contact form powered by Formspree (sends submissions directly to my email) -->
+  <!-- Contact form powered by Formspree (routes submissions directly to email) -->
   <section id="contact" class="contact-section">
     <div class="contact-container">
       <h2>Let's Work Together</h2>
@@ -385,12 +466,12 @@
     </div>
   </section>
 
-  <!-- Site footer with copyright and social links -->
+  <!-- Site footer with copyright and external profile links -->
   <footer class="site-footer">
     <p>&copy; 2026 Phillip Amos. All rights reserved.</p>
 
     <div class="social-links">
-      <a href="https://github.com/dutch41sd" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://github.com/Dutch41SD" target="_blank" rel="noopener noreferrer">GitHub</a>
       <a href="#" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </footer>
@@ -410,7 +491,7 @@
   >
     <div class="tm-window">
 
-      <!-- macOS-style title bar with close button and pop-out link -->
+      <!-- macOS-style title bar with close button, GitHub link, and pop-out demo link -->
       <div class="tm-window-bar">
         <div class="tm-window-lights">
           <button type="button" class="tm-light tm-light-close" aria-label="Close window" onclick="closeTmWindow()"></button>
@@ -421,6 +502,9 @@
         <span id="tmWindowHeading" class="tm-window-title">Ticket Manager &mdash; Project Breakdown</span>
 
         <div class="tm-window-controls">
+          <a href="https://github.com/Dutch41SD" target="_blank" rel="noopener noreferrer" class="tm-popout-link">
+            GitHub &#8599;
+          </a>
           <a href="ticketmanager/index.html" target="_blank" rel="noopener noreferrer" class="tm-popout-link">
             Pop Out &#8599;
           </a>
@@ -447,7 +531,7 @@
               <div>
                 <h2>Ticket Manager</h2>
                 <p>
-                  A full-stack bug tracker built to bring together .NET back-end logic, role-based security, and a clean, easy-to-read interface.
+                  A full-stack bug tracker built with C#, .NET, Blazor, MudBlazor, Entity Framework Core, and SQLite—bringing together role-based security, relational ticket history, and an Apple-inspired dark interface.
                 </p>
               </div>
             </div>
@@ -455,7 +539,7 @@
             <div class="tm-arch-grid">
               <div class="tm-arch-box">
                 <h3>Frontend &amp; UI</h3>
-                <p>Built with Blazor and MudBlazor using clean Material icons, balanced spacing, and a high-contrast dark theme inspired by desktop productivity apps.</p>
+                <p>Built with Blazor and MudBlazor using clean Material icons, balanced spacing, and a high-contrast dark theme inspired by Apple desktop productivity apps.</p>
               </div>
               <div class="tm-arch-box">
                 <h3>Authentication &amp; Roles</h3>
@@ -467,7 +551,7 @@
               </div>
               <div class="tm-arch-box">
                 <h3>Browser Demo</h3>
-                <p>Includes a standalone browser simulation hosted on GitHub Pages so visitors can click through each user role without needing to spin up a .NET server.</p>
+                <p>Includes a standalone browser simulation hosted on GitHub Pages so visitors can click through each user role without needing to spin up a local .NET server.</p>
               </div>
             </div>
 
@@ -518,7 +602,7 @@
 
     function switchTmTab(tabName) {
       // Highlight whichever tab button was clicked
-      document.querySelectorAll('.tm-tab').forEach(btn => {
+      document.querySelectorAll('.tm-tab').forEach(function (btn) {
         btn.classList.toggle('is-active', btn.dataset.tmTab === tabName);
       });
 
